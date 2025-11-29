@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>STRUK PEMBELIAN</title>
+    <style>
+        body {
+            font-family: monospace;
+            font-size: 22px;
+            margin: 10px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .struk {
+            max-width: 500px;
+            margin: auto;
+            text-align: left;
+            color: #000;
+        }
+
+        .center {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="struk">
+        <div class="center">STRUK PEMBELIAN</div>
+        Nama Pembeli: {{nama_pembeli}}
+        Tanggal: {{tanggal_pembelian}}
+        Metode Pembayaran: {{metode_pembayaran}}
+
+        {{#each barang}}
+        Nama Barang: {{this.nama_barang}}
+        Jumlah: {{this.jumlah}}
+        Harga Satuan: Rp {{this.harga}}
+        Subtotal: Rp {{this.total}}
+
+        {{/each}}
+        Total: Rp {{total_harga}}
+        ---- Terima Kasih ----
+    </div>
+</body>
+</html>

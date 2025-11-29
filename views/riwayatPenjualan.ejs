@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat Penjualan</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+    <%- include('layout/navbar') %>
+
+    <div class="container mt-5">
+        <div class="row my-4">
+            <div class="col-lg-12">
+                <div class="table-responsive">
+                    <form class="row mb-3" method="GET" action="">
+                        <div class="col-md-6">
+                            <input type="text" name="search"
+                                value="<%= typeof search != 'undefined' ? search : '' %>" class="form-control"
+                                placeholder="Cari nama pelanggan..." />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fa fa-search"></i> Cari
+                            </button>
+                        </div>
+                    </form>
+
+                    <table class="table table-bordered align-middle text-center">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Nama Pembeli</th>
+                                <th>Foto Barang</th>
+                                <th>Nama Barang</th>
+                                <th>Jumlah Barang</th>
+                                <th>Harga Satuan</th>
+                                <th>Metode Pembayaran</th>
+                                <th>Tanggal Pembelian</th>
+                                <th>Total Harga</th>
+                                <th>Status Transaksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% penjualan.forEach((row) => { 
+                                row.detail.forEach((item) => { %>
+                                <tr>
+                                    <td><%= row.id_user.nama_user %></td>
+                                    <td>
+                                        <% if (item.id_barang) { %>
+                                            <img src="/img/<%= item.id_barang.gambar_barang %>"
+                                                alt="<%= item.id_barang.nama_barang %>" class="img-fluid"
+                                                style="max-width: 100px" />
+                                        <% } else { %>
+                                            <p>Barang tidak ditemukan</p>
+                                        <% } %>
+                                    </td>
+                                    <td><%= item.id_barang?.nama_barang || 'Barang tidak ditemukan' %></td>
+                                    <td><%= item.jumlah %></td>
+                                    <td>Rp <%= item.harga_satuan?.toLocaleString('id-ID') || 0 %></td>
+                                    <td><%= row.pembayaran || 'Metode tidak ditemukan' %></td>
+                                    <td>
+                                        <%= new Date(row.tanggal).toLocaleDateString('id-ID', { 
+                                            day: '2-digit', month: 'long', year: 'numeric' 
+                                        }) %>
+                                    </td>
+                                    <td>Rp <%= item.sub_total?.toLocaleString('id-ID') %></td>
+                                    <td><%= row.status_transaksi %></td>
+                                </tr>
+                            <% }) 
+                            }) %>
+                        </tbody>
+                    </table>
+
+                    <nav>
+                        <ul class="pagination justify-content-center">
+                            <% for (let i = 1; i <= totalPages; i++) { %>
+                                <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+                                    <a class="page-link" href="?page=<%= i %>&search=<%= search %>"><%= i %></a>
+                                </li>
+                            <% } %>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
